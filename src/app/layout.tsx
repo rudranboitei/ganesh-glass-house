@@ -8,7 +8,9 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 const DESCRIPTION = "Glass and building materials store on Sahoo Market, Kuakhia. Open every day 9 AM to 8 PM.";
 
 export const metadata: Metadata = {
@@ -17,15 +19,20 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: {
     type: "website",
+    url: "/",
     siteName: "Ganesh Glass House",
     locale: "en_IN",
     title: "Ganesh Glass House | Glass & Building Materials in Kuakhia",
     description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ganesh Glass House | Glass & Building Materials in Kuakhia",
+    description: DESCRIPTION,
+  },
 };
 
-export const viewport: Viewport = { viewportFit: "cover", themeColor: "#2a0fd0" };
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#b4dcfd" };
 
 const jsonLd = {
   "@context": "https://schema.org",

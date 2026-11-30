@@ -232,7 +232,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         aria-hidden={!open}
-        className={`absolute inset-x-0 top-0 z-0 flex h-[100dvh] flex-col overflow-y-auto bg-page px-5 pb-6 pt-24 text-ink [transition:clip-path_.5s_cubic-bezier(.2,.8,.2,1),visibility_0s_linear_.5s] md:hidden ${open ? "visible [clip-path:inset(0)] [transition-delay:0s]" : "invisible [clip-path:inset(0_0_100%_0)]"
+        className={`absolute inset-x-0 top-0 z-0 flex h-[100dvh] flex-col overflow-y-auto bg-page px-5 pb-6 pt-24 text-ink will-change-transform [transition:transform_.45s_cubic-bezier(.2,.8,.2,1),visibility_0s_linear_.45s] md:hidden ${open ? "visible translate-y-0 [transition-delay:0s]" : "invisible -translate-y-full"
           }`}
       >
         <nav aria-label="Mobile">
