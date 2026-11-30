@@ -1,0 +1,66 @@
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Interactions from "@/components/Interactions";
+import Symbols from "@/components/Symbols";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const DESCRIPTION = "Glass and building materials store on Sahoo Market, Kuakhia. Open every day 9 AM to 8 PM.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Ganesh Glass House | Glass & Building Materials in Kuakhia", template: "%s | Ganesh Glass House" },
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Ganesh Glass House",
+    locale: "en_IN",
+    title: "Ganesh Glass House | Glass & Building Materials in Kuakhia",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#2a0fd0" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Ganesh Glass House",
+  telephone: "+919937188441",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Sahoo Market",
+    addressLocality: "Kuakhia",
+    addressRegion: "Odisha",
+    postalCode: "755009",
+    addressCountry: "IN",
+  },
+  openingHours: "Mo-Su 09:00-20:00",
+  sameAs: ["https://www.instagram.com/sridharabiswal"],
+};
+
+// Marks the page as "JS is running" before first paint so scroll-reveal elements start hidden (skipped for reduced motion).
+const jsFlag = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} [--pad:20px] scroll-smooth scroll-pt-[90px] overflow-x-clip md:[--pad:48px] motion-reduce:scroll-auto group/html`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      </head>
+      <body className="bg-page text-ink font-normal text-[17px] leading-[1.5] font-sans tracking-[-.02em] antialiased overflow-x-clip">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Symbols />
+        <Header />
+        {children}
+        <Footer />
+        <Interactions />
+      </body>
+    </html>
+  );
+}
